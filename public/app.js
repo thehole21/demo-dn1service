@@ -1,5 +1,5 @@
 const $=q=>document.querySelector(q)
-const menu=$('#menu'),nav=$('nav'),toggle=$('#toggle'),panel=$('#mega'),dialog=$('dialog')
+const menu=$('#menu'),nav=$('nav'),toggle=$('#toggle'),panel=$('#mega')
 function expand(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',open)}
 function mobile(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);expand(false)}
 toggle.onclick=()=>expand(panel.hidden)
@@ -7,27 +7,6 @@ menu.onclick=()=>mobile(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu'))mobile(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mobile(false)})
 matchMedia('(max-width:950px)').onchange=()=>mobile(false)
-let index
-const input=$('dialog input'),results=$('#results')
-function search(){
- results.replaceChildren()
- const words=input.value.toLowerCase().trim().split(/\s+/)
- for(const item of index){
- if(!words.every(w=>JSON.stringify(item).toLowerCase().includes(w)))continue
- const a=document.createElement('a');a.className='result';a.href=item.url;a.textContent=item.title;results.append(a)
- }
- if(!results.children.length)results.textContent='Nessun risultato. Prova con un altro termine.'
-}
-$('#search').onclick=async()=>{
- dialog.showModal();input.focus()
- try{index??=await fetch('/search.json').then(r=>r.json());search();input.oninput=search}
- catch{results.textContent='Ricerca non disponibile. Riprova tra poco.'}
-}
-$('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog&& !dialog.getBoundingClientRect().containsPoint?.(e)) {
-const b=dialog.getBoundingClientRect()
-if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
-}}
 const track=$('.track'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
 if(track){
  const [prev,next]=$('#browse').children
@@ -37,14 +16,14 @@ if(track){
 }
 if($('.hero')){
  const copy=$('#copy'),img=$('.cover'),link=copy.querySelector('a')
- const slides=[['cover',copy.querySelector('h1').innerHTML,copy.querySelector('p').textContent,'#servizi','Esplora i servizi'],['3','Spazi puliti,<br><em>ogni giorno.</em>','Pulizia e sanificazione per cliniche, uffici, alberghi, condomini e abitazioni private.','/pulizia-e-sanificazione/','Pulizia e igiene'],['4','Dagli impianti<br><em>al verde.</em>','Manutenzione di edifici, parchi e giardini per famiglie, aziende e strutture sanitarie.','/manutenzione-impianti-e-giardinaggio/','Manutenzione']]
+ const slides=[['cover',copy.querySelector('h1').innerHTML,copy.querySelector('p').textContent,'#servizi','Esplora i servizi'],['3','Pulizia e<br>sanificazione','Pulizia e sanificazione per cliniche, uffici, alberghi, condomini e abitazioni private.','/pulizia-e-sanificazione/','Pulizia e igiene'],['4','Manutenzione<br>e giardinaggio','Manutenzione di edifici, parchi e giardini per famiglie, aziende e strutture sanitarie.','/manutenzione-impianti-e-giardinaggio/','Manutenzione']]
  let idx=0
  function slide(d){
  idx=(idx+d+3)%3
  const [src,title,p,url,cta]=slides[idx]
  img.src='/'+src+'.webp';img.classList.toggle('alternate',!!idx)
  copy.querySelector('h1').innerHTML=title;copy.querySelector('p').textContent=p;link.href=url;link.firstChild.textContent=cta+' '
- $('.count span').textContent='0'+(idx+1);$('.count i').style.setProperty('--x',idx*100+'%')
+
  if(!reduce.matches)for(const el of [copy,img])el.animate([{opacity:.25},{opacity:1}],{duration:420})
  }
  $('#slides button').onclick=()=>slide(-1);$('#slides button:last-child').onclick=()=>slide(1)

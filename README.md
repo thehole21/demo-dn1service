@@ -8,7 +8,7 @@ Importare la radice della repository, preset Other. La configurazione in vercel.
 
 Per attivare l'invio diretto configurare RESEND_API_KEY e DN1_FROM (indirizzo del mittente su un dominio verificato in Resend) nelle variabili di ambiente di Vercel e ridistribuire. Il destinatario è commerciale@dn1service.it. Verificare la consegna in produzione prima di promuovere il sito. Senza configurazione o se il provider non conferma la richiesta, il modulo propone una bozza nel client di posta.
 
-Prima della pubblicazione definitiva verificare con DN1 l'informativa privacy, la conservazione dei messaggi, la protezione antispam e l'approvazione del marchio tipografico proposto. Le foto sono rappresentazioni illustrative generate per la demo.
+Prima della pubblicazione definitiva verificare con DN1 l'informativa privacy, la conservazione dei messaggi e la protezione antispam. Le foto sono rappresentazioni illustrative generate per la demo.
 
 ## Contenuti
 
